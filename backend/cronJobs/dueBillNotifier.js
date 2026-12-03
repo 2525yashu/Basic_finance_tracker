@@ -9,7 +9,7 @@ const generateMessage = (bill) => {
 // Har 1 minute me check karega
 cron.schedule("*/1 * * * *", async () => {
     try {
-        console.log("🔄 Checking for upcoming due bills...");
+        console.log(" Checking for upcoming due bills...");
 
         const today = new Date();
         today.setHours(0, 0, 0, 0); // Sirf date compare ho, time ignore ho
@@ -18,7 +18,7 @@ cron.schedule("*/1 * * * *", async () => {
         twoDaysLater.setDate(today.getDate() + 2);
         twoDaysLater.setHours(23, 59, 59, 999); // Ensure full day range
 
-        console.log(`🕵️ Checking bills due between: ${today.toDateString()} and ${twoDaysLater.toDateString()}`);
+        console.log(` Checking bills due between: ${today.toDateString()} and ${twoDaysLater.toDateString()}`);
 
         // Sirf wahi bills fetch jo 2 din baad due hone wale hain
         const upcomingDueBills = await Bill.find({ 
@@ -26,7 +26,7 @@ cron.schedule("*/1 * * * *", async () => {
             status: "Due"
         });
 
-        console.log(`📝 Found ${upcomingDueBills.length} bills due in next 2 days`);
+        console.log(` Found ${upcomingDueBills.length} bills due in next 2 days`);
 
         if (upcomingDueBills.length === 0) {
             console.log("No upcoming due bills found.");
@@ -49,11 +49,11 @@ cron.schedule("*/1 * * * *", async () => {
                 });
                 console.log(`Notification added: ${message}`);
             } else {
-                console.log(`⚠️ Notification already exists for: ${bill.category}`);
+                console.log(` Notification already exists for: ${bill.category}`);
             }
         }
     } catch (error) {
-        console.error("❌ Error generating notifications:", error);
+        console.error(" Error generating notifications:", error);
     }
 });
 
